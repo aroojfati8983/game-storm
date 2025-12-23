@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Game Storm Studios - Leading game development company delivering exceptional gaming experiences for mobile, PC, and console platforms.">
+    <title>Game Storm Studios - Game Development & Publishing</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT SETTINGS
+        ============================================ */
+        :root {
+            --primary-red: #FF0000;
+            --dark-red: #c10009;
+            --darker-red: #850909;
+            --primary-blue: #1a1a5e;
+            --dark-bg: #222f3d;
+            --darker-bg: #1a2530;
+            --text-dark: #333333;
+            --text-medium: #555555;
+            --text-light: #666666;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --alice-blue: aliceblue;
+            
+            /* Colorful tech icon colors */
+            --unity-purple: #000000;
+            --unreal-orange: #0E1128;
+            --swift-orange: #FA7343;
+            --kotlin-purple: #7F52FF;
+            --node-green: #339933;
+            --python-blue: #3776AB;
+            --java-red: #ED8B00;
+            --mongo-green: #47A248;
+            --firebase-yellow: #FFCA28;
+            --aws-orange: #FF9900;
+            --google-blue: #4285F4;
+            --azure-blue: #0078D4;
+            --tensorflow-orange: #FF6F00;
+            --pytorch-red: #EE4C2C;
+            --ethereum-purple: #627EEA;
+            --blender-orange: #F5792A;
+            --docker-blue: #2496ED;
+            --kubernetes-blue: #326CE5;
+            --react-blue: #61DAFB;
+            --flutter-blue: #02569B;
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-xxl: 3rem;
+            
+            --border-radius-sm: 5px;
+            --border-radius-md: 10px;
+            --border-radius-lg: 15px;
+            --border-radius-xl: 20px;
+            
+            --font-primary: Arial, sans-serif;
+            --font-bold: 'Arial Black', sans-serif;
+            
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 6px 15px rgba(0, 0, 0, 0.12);
+            
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            
+            --header-height: 80px;
+            --container-max-width: 1400px;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+        ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all var(--transition-normal);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ============================================
+           HEADER STYLES
+        ============================================ */
+        .site-header {
+            background-color: var(--primary-red);
+            padding: var(--spacing-md) var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 3px solid var(--primary-red);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Logo */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 60px;
+            height: auto;
+        }
+
+        .text-logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: bold;
+            font-style: oblique;
+            line-height: 1.2;
+        }
+
+        .logo-subtext {
+            font-size: 0.875rem;
+            color: var(--white);
+            letter-spacing: 3px;
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .search-btn {
+            background: transparent;
+            color: var(--white);
+            font-size: 1.7rem;
+            padding: var(--spacing-sm);
+        }
+
+        .search-btn:hover {
+            opacity: 0.8;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .language-selector button {
+            background: transparent;
+            padding: var(--spacing-xs);
+            border-radius: var(--border-radius-sm);
+        }
+
+        .language-selector button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .flag {
+            width: 40px;
+            height: auto;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: transparent;
+            color: var(--white);
+            font-size: 2rem;
+            padding: var(--spacing-sm);
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero-section {
+            background-image: url('fatima.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding-top: calc(var(--header-height) + var(--spacing-xxl));
+            padding-bottom: var(--spacing-xxl);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-content {
+            padding: var(--spacing-xl);
+            max-width: 600px;
+        }
+
+        .hero-title {
+            color: var(--white);
+            font-size: 1.8rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.5;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-description {
+            color: var(--white);
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-xl);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 2px solid var(--dark-red);
+            display: inline-block;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            max-width: 50%;
+            pointer-events: none;
+            margin-right:5px;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ============================================
+           STATS SECTION
+        ============================================ */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--spacing-lg);
+            background-color: var(--white);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            max-width: 900px;
+            margin: var(--spacing-xxl) auto;
+            flex-wrap: wrap;
+            margin-right:400px;
+          
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            padding: var(--spacing-md);
+        }
+
+        .stat-number {
+            color: var(--primary-red);
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: var(--font-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: rgba(0, 0, 0, 0.7);
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           LIBRARY SECTION
+        ============================================ */
+        .library-section {
+            background: var(--dark-bg);
+            padding: var(--spacing-xxl);
+            border-radius: var(--border-radius-xl);
+            margin: var(--spacing-xl) var(--spacing-lg);
+        }
+
+        .library-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--spacing-xxl);
+            align-items: start;
+        }
+
+        .library-sidebar {
+            position: sticky;
+            top: calc(var(--header-height) + var(--spacing-xl));
+        }
+
+        .library-sidebar h2 {
+            font-size: 2.5rem;
+            color: wheat;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .library-character {
+            max-width: 100%;
+            margin-top: var(--spacing-xl);
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .game-item {
+            background: var(--darker-bg);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .game-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(26, 26, 94, 0.5);
+        }
+
+        .game-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        /* ============================================
+           SERVICES SECTION
+        ============================================ */
+        .services-section {
+            padding: var(--spacing-xxl) var(--spacing-lg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .section-header-flex {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: var(--spacing-xl);
+            max-width: 900px;
+            margin: 0 auto var(--spacing-xxl);
+            margin-left: 460px;
+            
+        }
+        .trophy-icon {
+            width: 190px;
+            height: auto;
+            flex-shrink: 0;
+           
+        }
+
+        .section-header-content h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-dark);
+        }
+
+        .section-header-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--off-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-md);
+            transition: all var(--transition-normal);
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           PARTNER SECTION
+        ============================================ */
+        .partner-section {
+            padding: var(--spacing-xxl) var(--spacing-lg);
+            text-align: center;
+        }
+
+        .partner-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-dark);
+        }
+
+        .partner-section > p {
+            max-width: 800px;
+            margin: 0 auto var(--spacing-xl);
+            color: var(--text-light);
+            line-height: 2;
+            font-weight: 400;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius-sm);
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-top: var(--spacing-xl);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ============================================
+           TECH STACK SECTION
+        ============================================ */
+        .tech-section {
+            padding: var(--spacing-xxl) var(--spacing-lg);
+            background-color: var(--white);
+        }
+
+        .tech-section .section-header h2 {
+            font-size: 2.3rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tech-section .section-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .tech-section .section-header .highlight {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            max-width: 1200px;
+            margin: var(--spacing-xxl) auto 0;
+        }
+
+        .tech-card {
+            background-color: var(--off-white);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            text-align: center;
+            border-radius: var(--border-radius-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-blue));
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tech-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            display: block;
+            transition: all var(--transition-normal);
+        }
+
+        /* Colorful tech icons */
+        .tech-icon.unity { color: var(--unity-purple); }
+        .tech-icon.unreal { color: var(--unreal-orange); }
+        .tech-icon.swift { color: var(--swift-orange); }
+        .tech-icon.kotlin { color: var(--kotlin-purple); }
+        .tech-icon.react-native { color: var(--react-blue); }
+        .tech-icon.flutter { color: var(--flutter-blue); }
+        .tech-icon.node { color: var(--node-green); }
+        .tech-icon.python { color: var(--python-blue); }
+        .tech-icon.java { color: var(--java-red); }
+        .tech-icon.mongodb { color: var(--mongo-green); }
+        .tech-icon.firebase { color: var(--firebase-yellow); }
+        .tech-icon.aws { color: var(--aws-orange); }
+        .tech-icon.google-cloud { color: var(--google-blue); }
+        .tech-icon.azure { color: var(--azure-blue); }
+        .tech-icon.tensorflow { color: var(--tensorflow-orange); }
+        .tech-icon.pytorch { color: var(--pytorch-red); }
+        .tech-icon.ethereum { color: var(--ethereum-purple); }
+        .tech-icon.blender { color: var(--blender-orange); }
+        .tech-icon.docker { color: var(--docker-blue); }
+        .tech-icon.kubernetes { color: var(--kubernetes-blue); }
+        .tech-icon.git { color: #F05032; }
+        .tech-icon.jira { color: #0052CC; }
+        .tech-icon.figma { color: #F24E1E; }
+        .tech-icon.arkit { color: #2296F3; }
+        .tech-icon.arcore { color: #4285F4; }
+        .tech-icon.oculus { color: #1C1E20; }
+        .tech-icon.selenium { color: #43B02A; }
+        .tech-icon.appium { color: #00B0F0; }
+        .tech-icon.oauth { color: #EB5424; }
+        .tech-icon.jwt { color: #000000; }
+        .tech-icon.photon { color: #00BFFF; }
+        .tech-icon.socketio { color: #010101; }
+        .tech-icon.webrtc { color: #333333; }
+        .tech-icon.godot { color: #478CBF; }
+        .tech-icon.redis { color: #DC382D; }
+        .tech-icon.postgresql { color: #336791; }
+        .tech-icon.graphql { color: #E10098; }
+        .tech-icon.rest { color: #FF6C37; }
+        .tech-icon.solidity { color: #363636; }
+        .tech-icon.web3 { color: #F16822; }
+        .tech-icon.maya { color: #0696D7; }
+        .tech-icon.zbrush { color: #F7A81B; }
+        .tech-icon.spine { color: #F7A81B; }
+        .tech-icon.gameanalytics { color: #FF6B6B; }
+        .tech-icon.mixpanel { color: #a086d3; }
+        .tech-icon.amplitude { color: #9966FF; }
+        .tech-icon.jenkins { color: #D24939; }
+        .tech-icon.github-actions { color: #2088FF; }
+        .tech-icon.openai { color: #412991; }
+        .tech-icon.openxr { color: #00A2FF; }
+
+        .tech-card:hover .tech-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tech-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .tech-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        .contact-section {
+            padding: var(--spacing-xxl) var(--spacing-lg);
+            background: linear-gradient(135deg, var(--off-white), var(--white));
+        }
+
+        .contact-section .section-header h2 {
+            color: var(--dark-red);
+            font-size: 2.9rem;
+            font-weight: 600;
+        }
+
+        .contact-section .section-header p {
+            max-width: 600px;
+            margin: var(--spacing-md) auto var(--spacing-xxl);
+            color: var(--text-dark);
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xl);
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .contact-form {
+            display: contents;
+        }
+
+        .contact-box {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .contact-box h3 {
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            color: var(--darker-bg);
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+        .form-group label .required {
+            color: var(--primary-red);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid rgba(34, 47, 61, 0.3);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 26, 94, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--primary-blue);
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-xl);
+            text-align: center;
+            cursor: pointer;
+            color: var(--primary-blue);
+            transition: all var(--transition-fast);
+        }
+
+        .file-upload:hover {
+            background-color: rgba(26, 26, 94, 0.05);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            width:30%;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--dark-red);
+        }
+
+       
+        .boys{
+      margin-left:80% ;
+       position:absolute;
+      margin-top:400px ;
+      z-index:0;
+      }
+      .baby{
+        width:100% ;
+        height: auto;
+      }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+        ============================================ */
+        .testimonials-section {
+            padding: var(--spacing-xxl) var(--spacing-lg);
+            text-align: center;
+        }
+
+        .testimonials-section h2 {
+            color: var(--dark-red);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .testimonials-section h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .testimonials-section > p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-medium);
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        /* ============================================
+           NEWS SECTION
+        ============================================ */
+        .news-section {
+            padding: var(--spacing-xxl) var(--spacing-lg);
+        }
+
+        .news-section h2 {
+            text-align: center;
+            color: var(--dark-red);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .news-card {
+            background-color: var(--off-white);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-xl);
+            transition: all var(--transition-normal);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .news-card img {
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+            border-radius: var(--border-radius-md);
+        }
+
+        .news-card hr {
+            border: none;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            margin-top: var(--spacing-lg);
+        }
+
+        .btn-dark {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            font-size: 1rem;
+            display: inline-block;
+            margin-top: var(--spacing-xxl);
+        }
+
+        .btn-dark:hover {
+            background-color: rgba(26, 26, 94, 0.8);
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .site-footer {
+            background-color: var(--white);
+            padding-top: var(--spacing-xxl);
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-xxl);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg) var(--spacing-xxl);
+        }
+
+        .footer-column h3 {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-column ul li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-column ul li a {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: auto;
+            transition: transform var(--transition-fast);
+        }
+
+        .social-icons a:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Footer Offices */
+        .footer-offices {
+            background-color: var(--darker-red);
+            color: var(--white);
+            padding: var(--spacing-xxl) var(--spacing-lg);
+        }
+
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .office-item h4 {
+            font-size: 1rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .office-item p,
+        .office-item a {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .office-item a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            background-color: var(--off-white);
+            padding: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           WHATSAPP BUTTON
+        ============================================ */
+        .whatsapp-btn {
+            position: fixed;
+            right: var(--spacing-lg);
+            bottom: var(--spacing-lg);
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-fast);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ============================================
+           RESPONSIVE STYLES
+        ============================================ */
+        @media screen and (max-width: 1200px) {
+            .hero-image {
+                max-width: 40%;
+            }
+           
+            .contact-image {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 992px) {
+            .library-container {
+                grid-template-columns: 1fr;
+            }
+
+            .library-sidebar {
+                position: relative;
+                top: 0;
+                text-align: center;
+            }
+
+            .library-character {
+                max-width: 300px;
+                margin: var(--spacing-xl) auto;
+            }
+
+            .section-header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .trophy-icon {
+                margin: 0 auto;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            :root {
+                --header-height: 70px;
+            }
+
+            .site-header {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-red);
+                flex-direction: column;
+                padding: var(--spacing-lg);
+                gap: var(--spacing-sm);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-section {
+                padding-top: calc(var(--header-height) + var(--spacing-xl));
+            }
+
+            .hero-content {
+                text-align: center;
+                padding: var(--spacing-lg);
+            }
+
+            .hero-image {
+                position: relative;
+                max-width: 80%;
+                margin: var(--spacing-xl) auto 0;
+            }
+
+            .hero-title {
+                font-size: 1.2rem;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                padding: var(--spacing-lg);
+            }
+
+            .stat-item {
+                width: 100%;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                padding-bottom: var(--spacing-lg);
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .library-section {
+                padding: var(--spacing-xl) var(--spacing-md);
+                margin: var(--spacing-md);
+                border-radius: var(--border-radius-md);
+            }
+
+            .library-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--spacing-md);
+            }
+
+            .game-item img {
+                height: 80px;
+            }
+
+            .services-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-box {
+                max-width: 100%;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .offices-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-subtext {
+                font-size: 0.7rem;
+            }
+
+            .logo {
+                width: 45px;
+            }
+
+            .library-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-icon {
+                font-size: 2rem;
+            }
+        }
+        @media(max-width:768px){
+            .boys{
+            margin-top: 900px;
+           width: 150px;
+        }
+    }
+    @media(max-width:480px){
+        .boys{
+            margin-top: 900px;
+             
+        }
+    }
+     @media(max-width:968px){
+            .boys{
+            margin-top: 900px;
+           width: 150px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+    ============================================ -->
+    <header class="site-header" role="banner">
+        <div class="logo-container">
+            <img class="logo" src="logo.png" alt="Game Storm Studios Logo">
+            <div class="text-logo">
+                <span class="logo-text">THE GAMESTORM</span>
+                <span class="logo-subtext">S T U D I O S</span>
+            </div>
+        </div>
+
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav-links" role="navigation" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+            <a href="#contact">Careers</a>
+            <a href="#news">News</a>
+            <a href="#footer">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="search-btn" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <div class="language-selector">
+                <button aria-label="Switch to English">
+                    <img class="flag" src="flag.png" alt="US Flag">
+                </button>
+                <button aria-label="Switch to Arabic">
+                    <img class="flag" src="flag-saudi-Arabia.png" alt="Saudi Arabia Flag">
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+    ============================================ -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    The Game Storm Studios Incorporated<br>
+                    GAME DEVELOPMENT STUDIO AND PUBLISHERS
+                </h1>
+                <p class="hero-description">
+                    The Game Storm Studios Incorporated is a leading game development company dedicated to delivering exceptional experiences to both clients and players. We specialize in creating high-quality mobile games and applications, offering customized development services for iOS and Android platforms.
+                </p>
+                <a href="#contact" class="btn-primary">Get In Touch</a>
+            </div>
+            <div class="hero-image" aria-hidden="true">
+                <img src="./paa.png" alt="" loading="lazy">
+            </div>
+
+            <!-- Stats Container -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">12+</span>
+                    <span class="stat-label">Years of Innovation</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5,000+</span>
+                    <span class="stat-label">Creative Ideas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Games Brought to Life</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1B+</span>
+                    <span class="stat-label">Downloads Globally</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Library Section -->
+        <section class="library-section" id="games" aria-label="Game Library">
+            <div class="library-container">
+                <aside class="library-sidebar">
+                    <h2>Our Library</h2>
+                    <img class="library-character" src="cartoon girl.png" alt="Game Character Mascot" loading="lazy">
+                </aside>
+                <div class="library-grid">
+                    <article class="game-item">
+                        <img src="./zia.png" alt="Game: Zia Adventure" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./pap.png" alt="Game: Pap Runner" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Police Dog Robot Car Games.png" alt="Police Dog Robot Car Games" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Cooking Day Master Chef Games (1).png" alt="Cooking Day Master Chef Games" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./mam.png" alt="Game: Mam Quest" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Evolve.png" alt="Evolve Game" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./malaika.png" alt="Game: Malaika" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Police Sniper Gun Shooting 3D.png" alt="Police Sniper Gun Shooting 3D" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Army Sniper Gun Games Offline.png" alt="Army Sniper Gun Games Offline" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./US Police Dog City Crime Chase.png" alt="US Police Dog City Crime Chase" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Police Dog Crime Highway Chase.png" alt="Police Dog Crime Highway Chase" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Elite Commando Shooting Game.png" alt="Elite Commando Shooting Game" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Car Parking Order Car Games.png" alt="Car Parking Order Car Games" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./paaa.png" alt="Game: Paaa Adventure" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Unbolt It.png" alt="Unbolt It Puzzle Game" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Farm Day Farming Offline Games.png" alt="Farm Day Farming Offline Games" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./roop.png" alt="Game: Roop" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Last Commando Gun Game Offline.png" alt="Last Commando Gun Game Offline" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Triple Sort Matching 3D.png" alt="Triple Sort Matching 3D" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Police Car Driving School Game.png" alt="Police Car Driving School Game" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./raap.png" alt="Game: Raap" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Sniper Shooter FPS Shooting 3D.png" alt="Sniper Shooter FPS Shooting 3D" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Nuts Color Sort  Bolts Puzzle.png" alt="Nuts Color Sort Bolts Puzzle" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Idle Mining Tycoon Stone Miner-512.png" alt="Idle Mining Tycoon Stone Miner" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Unblock It Car Puzzle Game.png" alt="Unblock It Car Puzzle Game" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./US Cop Car Chase Game 3d.png" alt="US Cop Car Chase Game 3D" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Crime City - Street Driving.png" alt="Crime City Street Driving" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./Karate Kung Fu Fighting Game.png" alt="Karate Kung Fu Fighting Game" loading="lazy">
+                    </article>
+                    <article class="game-item">
+                        <img src="./last Wild Dino Hunter Hunting Game.png" alt="Wild Dino Hunter Hunting Game" loading="lazy">
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section" id="services" aria-label="Our Services">
+            <div class="section-header-flex">
+
+                <div class="section-header-content">
+                    <h2>Studio Services & Capabilities</h2>
+                    <p>At Game Storm Studios, we create world-class digital experiences by combining creativity, technology, and data-driven insights. We deliver solutions that inspire players and empower clients across platforms globally.</p>
+                </div>
+                                <img class="trophy-icon" src="./gold-trophy.png" alt="Trophy icon representing excellence" loading="lazy">
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-dragon service-icon" style="color: #FF6B6B;" aria-hidden="true"></i>
+                        <h3>Game Design & Development</h3>
+                    </div>
+                    <p>From concept to launch, we craft immersive 2D/3D experiences using Unity and Unreal for mobile, PC, and console.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-robot service-icon" style="color: #4ECDC4;" aria-hidden="true"></i>
+                        <h3>Native iOS & Android App Development</h3>
+                    </div>
+                    <p>High-performance native apps built with Swift, Kotlin, and SDKs for seamless user experiences.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-palette service-icon" style="color: #FFD166;" aria-hidden="true"></i>
+                        <h3>Art & Animation</h3>
+                    </div>
+                    <p>2D/3D characters, environments, VFX, and cinematic-quality animation that bring worlds to life.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-rocket service-icon" style="color: #06D6A0;" aria-hidden="true"></i>
+                        <h3>UA & Monetization</h3>
+                    </div>
+                    <p>Grow your audience and revenue with performance-driven user acquisition and monetization strategies.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-chart-network service-icon" style="color: #118AB2;" aria-hidden="true"></i>
+                        <h3>Analytics & BI Solutions</h3>
+                    </div>
+                    <p>Comprehensive dashboards, KPI tracking, and predictive insights to drive smarter decisions.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-brain service-icon" style="color: #8338EC;" aria-hidden="true"></i>
+                        <h3>AI & Machine Learning</h3>
+                    </div>
+                    <p>Procedural content generation, adaptive gameplay, and intelligent player personalization.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-cube service-icon" style="color: #3A86FF;" aria-hidden="true"></i>
+                        <h3>Blockchain & NFT Integration</h3>
+                    </div>
+                    <p>Secure, scalable Web3 integration for NFT assets, in-game economies, and player-owned ecosystems.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-cloud-arrow-up service-icon" style="color: #FF9E00;" aria-hidden="true"></i>
+                        <h3>Cloud Infrastructure & DevOps</h3>
+                    </div>
+                    <p>CI/CD, testing, and deployment pipelines for reliable and scalable live environments.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <i class="fas fa-vr-cardboard service-icon" style="color: #EF476F;" aria-hidden="true"></i>
+                        <h3>AR & VR Development</h3>
+                    </div>
+                    <p>Immersive and interactive AR/VR experiences for gaming, simulation, and training.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Section -->
+        <section class="partner-section" aria-label="Why Partner With Us">
+            <h2>Why Partner With Us</h2>
+            <p>From indie studios to global publishers, we empower our partners with innovation, creativity, and proven results. With over 12 years of experience, 1,000+ successful launches, and 1B+ downloads, we bring the expertise and technology to create games that truly stand out. Partner with Game Storm Studios — where ideas become experiences, and experiences become success stories.</p>
+            <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section class="tech-section" id="tech" aria-label="Our Tech Stack">
+            <div class="section-header">
+                <h2>Our Tech Stack</h2>
+                <p>At <span class="highlight">Game Storm Studios</span>, we build high-performance, scalable, and future-ready games and apps using proven technologies and cutting-edge innovations. From <span class="highlight">mobile to console, AI to blockchain</span>, our technical ecosystem ensures every product we deliver stands out in quality, performance, and player experience.</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <i class="fab fa-unity tech-icon unity" aria-hidden="true"></i>
+                    <h4>Game Engines</h4>
+                    <p>Unity, Unreal Engine, Godot for cross-platform game development.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-swift tech-icon swift" aria-hidden="true"></i>
+                    <h4>Mobile Development</h4>
+                    <p>Swift, Kotlin, React Native, Flutter for iOS and Android platforms.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-node-js tech-icon node" aria-hidden="true"></i>
+                    <h4>Backend & APIs</h4>
+                    <p>Node.js, Python, Java, REST APIs, GraphQL for robust server architecture.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-database tech-icon mongodb" aria-hidden="true"></i>
+                    <h4>Database Solutions</h4>
+                    <p>MongoDB, PostgreSQL, Redis, Firebase for scalable data management.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-aws tech-icon aws" aria-hidden="true"></i>
+                    <h4>Cloud Services</h4>
+                    <p>AWS, Google Cloud, Azure for reliable hosting and deployment.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-brain tech-icon tensorflow" aria-hidden="true"></i>
+                    <h4>AI & ML</h4>
+                    <p>TensorFlow, PyTorch, OpenAI for intelligent game features.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-ethereum tech-icon ethereum" aria-hidden="true"></i>
+                    <h4>Blockchain</h4>
+                    <p>Ethereum, Solidity, Web3.js for NFT and crypto integration.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-cube tech-icon blender" aria-hidden="true"></i>
+                    <h4>3D & Animation</h4>
+                    <p>Blender, Maya, ZBrush, Spine for stunning visual assets.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-chart-line tech-icon gameanalytics" aria-hidden="true"></i>
+                    <h4>Analytics</h4>
+                    <p>GameAnalytics, Mixpanel, Amplitude for player insights.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-docker tech-icon docker" aria-hidden="true"></i>
+                    <h4>DevOps</h4>
+                    <p>Docker, Kubernetes, Jenkins, GitHub Actions for CI/CD.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-vr-cardboard tech-icon arkit" aria-hidden="true"></i>
+                    <h4>AR/VR</h4>
+                    <p>ARKit, ARCore, Oculus SDK, OpenXR for immersive experiences.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-vial tech-icon selenium" aria-hidden="true"></i>
+                    <h4>Testing & QA</h4>
+                    <p>Selenium, Appium, Unity Test Framework for quality assurance.</p>
+                </div>
+                
+                <!-- New Additional Tech Cards -->
+                <div class="tech-card">
+                    <i class="fas fa-shield-alt tech-icon oauth" aria-hidden="true"></i>
+                    <h4>Security</h4>
+                    <p>OAuth, JWT, SSL/TLS, encryption for secure gaming environments.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-bolt tech-icon" style="color: #FFD700;" aria-hidden="true"></i>
+                    <h4>Performance</h4>
+                    <p>Profiling, optimization, memory management for smooth gameplay.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-network-wired tech-icon photon" aria-hidden="true"></i>
+                    <h4>Networking</h4>
+                    <p>Photon, Socket.IO, WebRTC for real-time multiplayer experiences.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-git-alt tech-icon git" aria-hidden="true"></i>
+                    <h4>Development Tools</h4>
+                    <p>Git, JIRA, Figma, Confluence for efficient workflow management.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-unity tech-icon unity" aria-hidden="true"></i>
+                    <h4>Unity Engine</h4>
+                    <p>Advanced 2D/3D game development with C# scripting and cross-platform support.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-gamepad tech-icon unreal" aria-hidden="true"></i>
+                    <h4>Unreal Engine</h4>
+                    <p>High-fidelity graphics with Blueprint visual scripting and C++.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-react tech-icon react-native" aria-hidden="true"></i>
+                    <h4>React Native</h4>
+                    <p>Cross-platform mobile apps with JavaScript and React.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-feather-alt tech-icon flutter" aria-hidden="true"></i>
+                    <h4>Flutter</h4>
+                    <p>Beautiful native apps with single codebase using Dart.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-python tech-icon python" aria-hidden="true"></i>
+                    <h4>Python</h4>
+                    <p>Backend services, AI/ML, and automation scripts.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-java tech-icon java" aria-hidden="true"></i>
+                    <h4>Java</h4>
+                    <p>Enterprise backend systems and Android development.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-fire tech-icon firebase" aria-hidden="true"></i>
+                    <h4>Firebase</h4>
+                    <p>Real-time database, authentication, and cloud functions.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-google tech-icon google-cloud" aria-hidden="true"></i>
+                    <h4>Google Cloud</h4>
+                    <p>Scalable cloud infrastructure and machine learning services.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-microsoft tech-icon azure" aria-hidden="true"></i>
+                    <h4>Azure</h4>
+                    <p>Enterprise cloud solutions and game server hosting.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-robot tech-icon pytorch" aria-hidden="true"></i>
+                    <h4>PyTorch</h4>
+                    <p>Deep learning framework for AI-powered game features.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fas fa-link tech-icon solidity" aria-hidden="true"></i>
+                    <h4>Solidity</h4>
+                    <p>Smart contract development for blockchain games.</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-buromobelexperte tech-icon web3" aria-hidden="true"></i>
+                    <h4>Web3.js</h4>
+                    <p>Ethereum blockchain interaction from JavaScript.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact" aria-label="Contact Us">
+            <div class="section-header">
+                <h2>GET IN TOUCH</h2>
+                <p>Have an idea or proposal? Let's build something amazing together.</p>
+            </div>
+
+            <div class="contact-container">
+                <form class="contact-form" id="projectForm" action="#" method="POST">
+                    <div class="contact-box">
+                        <h3>Share your project idea with us</h3>
+                        
+                        <div class="form-group">
+                            <label for="name">Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="topic">Topic <span class="required">*</span></label>
+                            <select id="topic" name="topic" class="form-control" required>
+                                <option value="">Select a topic</option>
+                                <option value="game-development">Game Design & Development</option>
+                                <option value="app-development">Native iOS & Android App Development</option>
+                                <option value="art-animation">Art & Animation</option>
+                                <option value="ua-monetization">UA & Monetization</option>
+                                <option value="analytics">Analytics & BI Solutions</option>
+                                <option value="ai-ml">AI & Machine Learning</option>
+                                <option value="blockchain">Blockchain & NFT Integration</option>
+                                <option value="cloud-devops">Cloud Infrastructure & DevOps</option>
+                                <option value="ar-vr">AR & VR Development</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Contact Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. +92 300 1234567">
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <div class="form-group">
+                            <label for="details">Project Details</label>
+                            <textarea id="details" name="details" class="form-control" placeholder="Describe your project..." rows="5"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="document">Document (Optional)</label>
+                            <label class="file-upload" for="document" tabindex="0" role="button">
+                                <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <input type="file" id="document" name="document" accept=".pdf,.doc,.docx,.txt">
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn-submit">Submit</button>
+                        </div>
+                    </div>
+                </form>
+
+               
+                 <div class="boys">
+            <img class="baby" src="girl phone-png.png">
+        </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section" aria-label="Client Testimonials">
+            <h2>Client Testimonials</h2>
+            <h3>Voices from Around the World</h3>
+            <p>Our clients span continents, genres, and platforms — but they all share one thing in common: a passion for quality and innovation. Discover what they say about partnering with GSS.</p>
+        </section>
+
+        <!-- News Section -->
+        <section class="news-section" id="news" aria-label="News and Dev Log">
+            <h2>News & Dev Log</h2>
+
+            <div class="news-grid">
+                <article class="news-card">
+                    <h4>Global Winners of USAID Green Alliance Gaming Challenge Award</h4>
+                    <p>In a landmark achievement for Pakistan's gaming and technology sector, The Game Storm Studios (Pvt.) Ltd. has been named among the Top 3...</p>
+                    <img src="proper.png" alt="USAID Green Alliance Gaming Challenge Award Certificate" loading="lazy">
+                    <hr>
+                </article>
+
+                <article class="news-card">
+                    <h4>Game Storm Studios Named Pakistan's Best Software House for 2022 by LCCI</h4>
+                    <p>The Game Storm (Pvt.) Ltd., one of Pakistan's leading mobile game development companies, has been recognized by the Lahore Chamber of...</p>
+                    <img src="ttttttpppp.png" alt="LCCI Best Software House Award Certificate" loading="lazy">
+                    <hr>
+                </article>
+
+                <article class="news-card">
+                    <h4>Presidential Award for Pakistan's Best Software House, The Game Storm...</h4>
+                    <p>The Game Storm Studios (Pvt.) Ltd. has been recognized among Pakistan's leading technology innovators, received the Presidential Award for Best...</p>
+                    <img src="tt.png" alt="Presidential Award Certificate" loading="lazy">
+                    <hr>
+                </article>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="./news.html" class="btn-dark">View All News</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="site-footer"  id="footer"role="contentinfo">
+        <div class="footer-links">
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#games">Games</a></li>
+                    <li><a href="#tech">Community</a></li>
+                    <li><a href="#contact">Careers</a></li>
+                    <li><a href="#contact">Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#services">Privacy Policy</a></li>
+                    <li><a href="#home">Terms of Service</a></li>
+                    <li><a href="#games">Cookie Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+                        <img src="./facebook-min-png.png" alt="Facebook">
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter">
+                        <img src="./twitter-min-png.png" alt="Twitter">
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+                        <img src="./instagram-min.png" alt="Instagram">
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Subscribe on YouTube">
+                        <img src="./youtube-min.png" alt="YouTube">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-offices">
+            <div class="offices-grid">
+                <div class="office-item">
+                    <h4>Lahore Office</h4>
+                    <p>15th Floor, Arfa Software Technology Park,<br>346-B, Ferozepur Road, Lahore</p>
+                </div>
+
+                <div class="office-item">
+                    <h4>Karachi Office</h4>
+                    <p>Office # 608, Parsa Tower,<br>Shahra-e-Faisal Karachi, Pakistan</p>
+                </div>
+
+                <div class="office-item">
+                    <h4>USA Office</h4>
+                    <p>520 Smoke Tree Dr Murphy<br>75094, Texas, USA</p>
+                </div>
+
+                <div class="office-item">
+                    <h4>Dubai Office</h4>
+                    <p>308, Tiffany Tower, Cluster W,<br>JLT, Dubai, UAE</p>
+                </div>
+
+                <div class="office-item">
+                    <h4>Email</h4>
+                    <a href="mailto:info@thegamestormstudios.com">info@thegamestormstudios.com</a>
+                </div>
+
+                <div class="office-item">
+                    <h4>Phone</h4>
+                    <a href="tel:+14099953386">+1 409 9953 386</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Game Storm Studios. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/14099953386" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+        <img src="./image.png" alt="WhatsApp">
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (mobileMenuToggle && navLinks) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', !isExpanded);
+                    navLinks.classList.toggle('active');
+                    
+                    // Change icon
+                    const icon = this.querySelector('i');
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // File Upload Label Update
+            const fileInput = document.getElementById('document');
+            const fileUploadLabel = document.querySelector('.file-upload p');
+            
+            if (fileInput && fileUploadLabel) {
+                fileInput.addEventListener('change', function() {
+                    if (this.files.length > 0) {
+                        fileUploadLabel.textContent = this.files[0].name;
+                    } else {
+                        fileUploadLabel.textContent = 'Click to upload or drag and drop';
+                    }
+                });
+            }
+
+            // Form Submission
+            const projectForm = document.getElementById('projectForm');
+            if (projectForm) {
+                projectForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Basic validation
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const topic = document.getElementById('topic').value;
+
+                    if (!name || !email || !topic) {
+                        alert('Please fill in all required fields.');
+                        return;
+                    }
+
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        alert('Please enter a valid email address.');
+                        return;
+                    }
+
+                    // Success message (replace with actual form submission)
+                    alert('Thank you for your submission! We will get back to you soon.');
+                    projectForm.reset();
+                    if (fileUploadLabel) {
+                        fileUploadLabel.textContent = 'Click to upload or drag and drop';
+                    }
+                });
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerHeight = document.querySelector('.site-header').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Close mobile menu if open
+                        if (navLinks.classList.contains('active')) {
+                            mobileMenuToggle.click();
+                        }
+                    }
+                });
+            });
+
+            // Header scroll effect
+            let lastScrollTop = 0;
+            const header = document.querySelector('.site-header');
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > 100) {
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+                } else {
+                    header.style.boxShadow = '0 2px 4px rgba(255, 0, 0, 0.3)';
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+        });
+    </script>
+</body>
+</html>
